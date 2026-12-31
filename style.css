@@ -482,3 +482,99 @@ body {
     }
 
 }
+
+/* =====================================
+   AUTOMATIC 3D NOTEBOOK PAGE FLIP
+===================================== */
+
+/* Give notebook a long scrolling area */
+
+#notebook-section {
+    height: 400vh;
+    min-height: 400vh;
+    padding: 80px 20px;
+    position: relative;
+}
+
+/* Notebook stays in the center while scrolling */
+
+#notebook-container {
+    position: sticky;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 100%;
+    max-width: 1000px;
+    height: 480px;
+
+    margin: 0 auto;
+
+    perspective: 2000px;
+    transform-style: preserve-3d;
+}
+
+/* Stack all memory spreads on top of each other */
+
+.memory-spread {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    transform-origin: center center;
+    transform-style: preserve-3d;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transition: none;
+
+    will-change: transform;
+}
+
+/* Smooth paper appearance */
+
+.memory-photo,
+.memory-message {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Add realistic book shadow */
+
+.memory-spread {
+    box-shadow:
+        0 30px 70px rgba(0,0,0,0.5),
+        0 0 20px rgba(218,184,121,0.08);
+}
+
+/* Mobile notebook size */
+
+@media (max-width: 700px) {
+
+    #notebook-section {
+        height: 400vh;
+        min-height: 400vh;
+        padding: 60px 15px;
+    }
+
+    #notebook-container {
+        height: 540px;
+    }
+
+    .memory-spread {
+        overflow-y: auto;
+    }
+
+    .memory-photo img {
+        height: 230px;
+    }
+
+    .memory-message {
+        padding: 22px;
+    }
+
+}
