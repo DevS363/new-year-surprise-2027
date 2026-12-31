@@ -173,3 +173,123 @@ if (CONFIG.testMode) {
     );
 
 }
+
+/* =====================================
+   AUTOMATIC NOTEBOOK PAGE TURNING
+===================================== */
+
+function setupNotebookFlip() {
+
+    const section = document.getElementById(
+        "notebook-section"
+    );
+
+    const container = document.getElementById(
+        "notebook-container"
+    );
+
+    const pages = document.querySelectorAll(
+        ".memory-spread"
+    );
+
+    if (!section || !container || pages.length === 0) {
+        return;
+    }
+
+    // Put pages in a stack
+
+    pages.forEach((page, index) => {
+
+        page.style.zIndex = pages.length - index;
+
+        page.style.transform = "rotateY(0deg)";
+
+    });
+
+
+    // Calculate page turning using scroll position
+
+    function updatePages() {
+
+        const sectionTop =
+            section.getBoundingClientRect().top +
+            window.scrollY;
+
+        const intro = section.querySelector(
+            ".notebook-intro"
+        );
+
+        const introHeight = intro
+            ? intro.offsetHeight
+            : 0;
+
+        const start =
+            sectionTop + introHeight + 160;
+
+        const end =
+            sectionTop +
+            section.offsetHeight -
+            window.innerHeight;
+
+        const totalDistance = Math.max(
+            1,
+            end - start
+        );
+
+        let progress =
+            (window.scrollY - start) / totalDistance;
+
+        progress = Math.max(
+            0,
+            Math.min(1, progress)
+        );
+
+
+        // Decide which page is currently turning
+
+        const pageProgress = progress * pages.length;
+
+        pages.forEach((page, index) => {
+
+            const individualProgress = Math.max(
+                0,
+                Math.min(
+                    1,
+                    pageProgress - index
+                )
+            );
+
+            // Turn page from 0 to -180 degrees
+
+            const rotation =
+                individualProgress * -180;
+
+            page.style.transform =
+                `rotateY(${rotation}deg)`;
+
+        });
+
+    }
+
+
+    // Update when user scrolls
+
+    window.addEventListener(
+        "scroll",
+        updatePages,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        updatePages
+    );
+
+    updatePages();
+
+}
+
+
+// Initialize notebook animation
+
+setupNotebookFlip();
