@@ -907,3 +907,61 @@ body {
     }
 
 }
+
+/* =====================================
+   REALISTIC NOTEBOOK PAGE TURN
+===================================== */
+
+.memory-spread {
+    position: absolute;
+    inset: 0;
+
+    transform-origin: left center;
+
+    transform-style: preserve-3d;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    will-change: transform;
+
+    border-radius: 8px;
+}
+
+/* Book page shadows */
+
+.memory-spread::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    box-shadow:
+        inset 8px 0 15px rgba(70,45,25,0.12),
+        0 15px 35px rgba(0,0,0,0.2);
+
+    z-index: 4;
+}
+
+/* Smooth notebook perspective */
+
+#notebook-container {
+    perspective: 2000px;
+    transform-style: preserve-3d;
+}
+
+/* Keep pages behind the active page */
+
+.memory-spread:nth-child(1) {
+    z-index: 3;
+}
+
+.memory-spread:nth-child(2) {
+    z-index: 2;
+}
+
+.memory-spread:nth-child(3) {
+    z-index: 1;
+}
