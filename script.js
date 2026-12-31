@@ -13,7 +13,7 @@ const CONFIG = {
     // Set your website opening date and time here
     // Format: YYYY-MM-DDTHH:MM:SS+05:30
 
-    unlockDate: "2027-12-31T18:50:00+05:30",
+    unlockDate: "2026-12-31T18:55:00+05:30",
 
     // Keep true while testing
     // Set false before the final launch
