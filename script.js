@@ -178,6 +178,11 @@ if (CONFIG.testMode) {
    AUTOMATIC NOTEBOOK PAGE TURNING
 ===================================== */
 
+
+/* =====================================
+   SMOOTH NOTEBOOK PAGE TURNING
+===================================== */
+
 function setupNotebookFlip() {
 
     const section = document.getElementById(
@@ -196,7 +201,7 @@ function setupNotebookFlip() {
         return;
     }
 
-    // Put pages in a stack
+    // Arrange pages in book order
 
     pages.forEach((page, index) => {
 
@@ -206,8 +211,6 @@ function setupNotebookFlip() {
 
     });
 
-
-    // Calculate page turning using scroll position
 
     function updatePages() {
 
@@ -223,35 +226,35 @@ function setupNotebookFlip() {
             ? intro.offsetHeight
             : 0;
 
-        const start =
-            sectionTop + introHeight + 160;
+        const scrollStart =
+            sectionTop + introHeight + 120;
 
-        const end =
+        const scrollEnd =
             sectionTop +
             section.offsetHeight -
             window.innerHeight;
 
         const totalDistance = Math.max(
             1,
-            end - start
+            scrollEnd - scrollStart
         );
 
         let progress =
-            (window.scrollY - start) / totalDistance;
+            (window.scrollY - scrollStart) /
+            totalDistance;
 
         progress = Math.max(
             0,
             Math.min(1, progress)
         );
 
-
-        // Decide which page is currently turning
+        // Calculate individual page movement
 
         const pageProgress = progress * pages.length;
 
         pages.forEach((page, index) => {
 
-            const individualProgress = Math.max(
+            const pageProgressValue = Math.max(
                 0,
                 Math.min(
                     1,
@@ -259,10 +262,8 @@ function setupNotebookFlip() {
                 )
             );
 
-            // Turn page from 0 to -180 degrees
-
             const rotation =
-                individualProgress * -180;
+                pageProgressValue * -180;
 
             page.style.transform =
                 `rotateY(${rotation}deg)`;
@@ -272,17 +273,36 @@ function setupNotebookFlip() {
     }
 
 
-    // Update when user scrolls
+    // Optimize scrolling with animation frames
+
+    let framePending = false;
+
+    function requestPageUpdate() {
+
+        if (framePending) return;
+
+        framePending = true;
+
+        requestAnimationFrame(() => {
+
+            updatePages();
+
+            framePending = false;
+
+        });
+
+    }
+
 
     window.addEventListener(
         "scroll",
-        updatePages,
+        requestPageUpdate,
         { passive: true }
     );
 
     window.addEventListener(
         "resize",
-        updatePages
+        requestPageUpdate
     );
 
     updatePages();
@@ -290,6 +310,6 @@ function setupNotebookFlip() {
 }
 
 
-// Initialize notebook animation
+// Start notebook animation
 
 setupNotebookFlip();
