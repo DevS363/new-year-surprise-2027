@@ -305,3 +305,180 @@ body {
         padding: 70px 15px;
     }
 }
+
+
+/* =====================================
+   VINTAGE MEMORY NOTEBOOK
+===================================== */
+
+#notebook-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    perspective: 1800px;
+}
+
+/* Each memory spread */
+
+.memory-spread {
+    width: 100%;
+    min-height: 480px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: #eadcc1;
+    color: #45382f;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.45),
+        0 5px 15px rgba(0,0,0,0.2);
+
+    overflow: hidden;
+    margin-bottom: 65px;
+
+    position: relative;
+}
+
+/* Notebook center spine */
+
+.memory-spread::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+
+    width: 12px;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to right,
+        rgba(65,45,30,0.25),
+        rgba(255,255,255,0.35),
+        rgba(65,45,30,0.25)
+    );
+
+    z-index: 3;
+}
+
+/* Photo side */
+
+.memory-photo {
+    padding: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #e5d4b5;
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 380px;
+
+    object-fit: cover;
+
+    border: 8px solid #fffaf0;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.2);
+
+    transform: rotate(-2deg);
+}
+
+/* Message side */
+
+.memory-message {
+    padding: 55px 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 34px,
+            rgba(120,90,60,0.12) 35px
+        ),
+        #f5ecd9;
+}
+
+.memory-message span {
+    color: #a77b50;
+
+    font-size: 11px;
+    letter-spacing: 4px;
+
+    margin-bottom: 25px;
+}
+
+.memory-message h2 {
+    font-size: 32px;
+    font-weight: normal;
+
+    color: #654637;
+
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.memory-message p {
+    font-size: 16px;
+    line-height: 2;
+
+    color: #655448;
+    white-space: pre-line;
+}
+
+.memory-message small {
+    margin-top: 30px;
+
+    color: #a77b50;
+    font-style: italic;
+
+    font-size: 13px;
+}
+
+/* =====================================
+   NOTEBOOK RESPONSIVENESS
+===================================== */
+
+@media (max-width: 700px) {
+
+    .memory-spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .memory-spread::after {
+        display: none;
+    }
+
+    .memory-photo {
+        padding: 20px;
+    }
+
+    .memory-photo img {
+        height: 300px;
+    }
+
+    .memory-message {
+        padding: 35px 28px;
+    }
+
+    .memory-message h2 {
+        font-size: 27px;
+    }
+
+    .memory-message p {
+        font-size: 14px;
+    }
+
+}
